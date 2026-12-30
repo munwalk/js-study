@@ -2,11 +2,33 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "노트 정리하고 올리기",
+      "label": "노트 정리",
       "type": "process",
       "command": "powershell",
-      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/tools/organize.ps1"],
-      "group": { "kind": "build", "isDefault": true },
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/tools/organize.ps1"
+      ],
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "노트 올리기",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/tools/publish.ps1"
+      ],
       "problemMatcher": []
     }
   ]

@@ -1,4 +1,4 @@
-﻿# memo.md 정리 -> 커밋 -> 푸시
+﻿# memo.md 정리 (깃허브에는 안 올림)
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 $header = '여기 아래에 아무렇게나 쓰기 (오타, 반말, 순서 다 상관없음)'
@@ -30,18 +30,30 @@ if (-not $memo.Replace($header, '').Trim()) { Write-Host 'memo.md가 비어 있�
 New-Item -ItemType Directory -Force -Path 'memo-backup' | Out-Null
 Copy-Item -LiteralPath 'memo.md' -Destination ('memo-backup\' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.md')
 
-$before = (git status --porcelain -uall -- notes programmers | Out-String) + (git diff -- notes programmers | Out-String)
+# 미리 보기 켜기 (이미 켜져 있으면 그대로 씀)
+& (Join-Path $PSScriptRoot 'preview.ps1')
+
+function Get-NoteState { Get-ChildItem -Path notes, programmers -Recurse -File | Get-FileHash | ForEach-Object { $_.Path + $_.Hash } | Out-String -Width 1000 }
+$before = Get-NoteState
 Write-Host '정리하는 중... 1~2분 걸릴 수 있어' -ForegroundColor Cyan
 & $claude -p 'Read tools/organize.md and follow it exactly.' --permission-mode dontAsk --allowedTools 'Edit(notes/**)' 'Edit(programmers/**)'
 if ($LASTEXITCODE -ne 0) { Write-Host '정리 실패. 메모는 그대로 있어.' -ForegroundColor Red; exit 1 }
-$after = (git status --porcelain -uall -- notes programmers | Out-String) + (git diff -- notes programmers | Out-String)
+$after = Get-NoteState
 if ($before -eq $after) { Write-Host '바뀐 노트가 없어서 멈췄어. 메모는 그대로 있어.' -ForegroundColor Yellow; exit 1 }
+
+# 노트에서 실제로 쓴 이미지만 공개 폴더로 복사
+foreach ($m in (Get-ChildItem -Path notes, programmers -Filter *.md | Select-String -Pattern '\]\(/images/([^)\s]+)\)' -AllMatches)) {
+    foreach ($x in $m.Matches) {
+        $name = [System.Uri]::UnescapeDataString($x.Groups[1].Value)
+        $src = Join-Path 'memo-images' $name
+        $dst = Join-Path 'public\images' $name
+        if ((Test-Path -LiteralPath $src) -and -not (Test-Path -LiteralPath $dst)) {
+            New-Item -ItemType Directory -Force -Path 'public\images' | Out-Null
+            Copy-Item -LiteralPath $src -Destination $dst
+        }
+    }
+}
 
 [System.IO.File]::WriteAllText((Join-Path (Get-Location).Path 'memo.md'), $header + "`r`n`r`n")
 
-git add .
-git commit -m ('노트 정리 ' + (Get-Date -Format 'yyyy-MM-dd'))
-if ($LASTEXITCODE -ne 0) { Write-Host '커밋 실패. 위 메시지를 확인해줘.' -ForegroundColor Red; exit 1 }
-git push
-if ($LASTEXITCODE -ne 0) { Write-Host '노트는 저장됐는데 업로드 실패. git push만 다시 해줘.' -ForegroundColor Red; exit 1 }
-Write-Host '끝! 1~2분 뒤 사이트에 반영돼.' -ForegroundColor Green
+Write-Host '정리 끝! 브라우저에서 확인하고, 괜찮으면 올리기를 실행해.' -ForegroundColor Green

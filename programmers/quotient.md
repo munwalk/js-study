@@ -10,4 +10,4 @@ function solution(num1, num2) {
 }
 ```
 
-**배운 것:** [Math.floor](/notes/number#math-floor)
+**배운 것:** `Math.floor` = 소수점 버리기
