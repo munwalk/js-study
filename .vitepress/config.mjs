@@ -24,7 +24,7 @@ export default withMermaid({
   description: '내 말로 정리하는 자바스크립트',
   base: `/${REPO}/`,
   vite: { optimizeDeps: { include: ['mermaid', 'dayjs', '@braintree/sanitize-url'] } }, // 도표 라이브러리용, 건드리지 않기
-  srcExclude: ['README.md'],
+  srcExclude: ['README.md', 'memo.md', 'memo-backup/**', 'tools/**'],
   themeConfig: {
     sidebar: [
       { text: '문법 노트', items: menu('notes') },
