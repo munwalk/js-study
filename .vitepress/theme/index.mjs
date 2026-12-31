@@ -1,5 +1,6 @@
 import { h } from 'vue'
 import DefaultTheme from 'vitepress/theme'
+import './custom.css'
 import Contents from './Contents.vue'
 import Dictionary from './Dictionary.vue'
 import ConceptGraph from './ConceptGraph.vue'

@@ -1,6 +1,7 @@
 // 노트를 읽어서 개념 목록(nodes)과 연결(links)을 자동으로 만듦
 // 개념 하나 = 노트 안의 ## 제목 하나, 연결 = 본문에 건 링크
 import { createContentLoader } from 'vitepress'
+import { locate } from '../parts.mjs'
 
 const text = (html) =>
   html
@@ -24,13 +25,13 @@ export default createContentLoader(['notes/*.md', 'programmers/*.md'], {
         url: clean(p.url),
         kind: p.url.startsWith('/notes/') ? 'note' : 'problem',
         title: text(p.html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? p.url),
-        order: p.frontmatter.order ?? 999,
+        ...locate(clean(p.url).split('/').pop()),
         html: p.html,
       }))
-      .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, 'ko'))
+      .sort((a, b) => a.rank - b.rank || a.title.localeCompare(b.title, 'ko'))
 
     for (const c of chapters) {
-      nodes.push({ id: c.url, title: c.title, page: c.url, kind: c.kind === 'note' ? 'chapter' : 'problem', def: '' })
+      nodes.push({ id: c.url, title: c.title, page: c.url, kind: c.kind === 'note' ? 'chapter' : 'problem', def: '', part: c.kind === 'note' ? c.part : 0, partTitle: c.partTitle, no: c.no })
       // ## 제목 단위로 자르기. 첫 조각은 제목 위쪽 내용
       const parts = c.html.split(/(?=<h2 )/)
       parts.forEach((part) => {
@@ -39,7 +40,7 @@ export default createContentLoader(['notes/*.md', 'programmers/*.md'], {
         if (head && c.kind === 'note') {
           from = `${c.url}#${decodeURIComponent(head[1])}`
           const def = part.match(/한 줄 정의<\/p>\s*([\s\S]*?)<\/div>/)
-          nodes.push({ id: from, title: text(head[2]), page: c.url, kind: 'concept', def: def ? text(def[1]) : '' })
+          nodes.push({ id: from, title: text(head[2]), page: c.url, kind: 'concept', part: c.part, def: def ? text(def[1]) : '' })
           raw.push([c.url, from, 'in'])
         }
         const body = part.replace(/<a class="header-anchor"[\s\S]*?<\/a>/g, '')

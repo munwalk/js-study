@@ -1,7 +1,3 @@
----
-order: 9
----
-
 # 자료형
 
 ## 자료와 자료형
@@ -18,7 +14,9 @@ order: 9
 | **숫자** | `273`, `3.14` |
 | **불** | `true`, `false` |
 
-**이어지는 개념:** [표현식](/notes/basics#표현식), [typeof](/notes/types#typeof)
+**이어지는 개념:** [표현식](/notes/basics#표현식), [typeof](/notes/types#자료형-확인하기-typeof), [Number](/notes/conversion#숫자로-바꾸기-number)
+
+<!-- 묶음 -->
 
 ## 문자열
 
@@ -62,7 +60,7 @@ console.log("안녕\n하세요");
 "안녕" + "하세요" // "안녕하세요"
 ```
 
-**이어지는 개념:** [문자열](/notes/types#문자열), [템플릿 문자열](/notes/types#템플릿-문자열)
+**이어지는 개념:** [문자열](/notes/types#문자열), [템플릿 문자열](/notes/types#템플릿-문자열), [연산자로 문자열 만들기](/notes/conversion#연산자로-문자열-만들기)
 
 ## 템플릿 문자열
 
@@ -121,6 +119,8 @@ console.log("안녕\n하세요");
 
 **이어지는 개념:** [문자 선택 연산자](/notes/types#문자-선택-연산자), [식별자 종류](/notes/basics#식별자-종류)
 
+<!-- 묶음 -->
+
 ## 숫자
 
 ::: tip 한 줄 정의
@@ -139,7 +139,7 @@ console.log("안녕\n하세요");
 곱하기, 나누기 먼저 → 더하기, 빼기. **괄호**가 제일 먼저
 :::
 
-**이어지는 개념:** [나머지 연산자](/notes/types#나머지-연산자), [비교 연산자](/notes/types#비교-연산자)
+**이어지는 개념:** [나머지 연산자](/notes/types#나머지-연산자), [비교 연산자](/notes/types#비교-연산자), [NaN](/notes/conversion#숫자로-바꾸기-실패-nan)
 
 ## 나머지 연산자
 
@@ -157,6 +157,8 @@ console.log("안녕\n하세요");
 :::
 
 **이어지는 개념:** [숫자](/notes/types#숫자), [복합 대입 연산자](/notes/variable#복합-대입-연산자)
+
+<!-- 묶음 -->
 
 ## 불
 
@@ -203,7 +205,7 @@ console.log("안녕\n하세요");
 !false // true
 ```
 
-**이어지는 개념:** [불](/notes/types#불), [논리곱과 논리합](/notes/types#논리곱과-논리합)
+**이어지는 개념:** [불](/notes/types#불), [논리곱과 논리합](/notes/types#논리곱과-논리합), [연산자로 불 만들기](/notes/conversion#연산자로-불-만들기)
 
 ## 논리곱과 논리합
 
@@ -225,7 +227,9 @@ true || false // true
 
 **이어지는 개념:** [불](/notes/types#불), [논리 부정 연산자](/notes/types#논리-부정-연산자)
 
-## typeof
+<!-- 묶음 -->
+
+## 자료형 확인하기: typeof
 
 ::: tip 한 줄 정의
 **자료형**이 뭔지 알려줌
@@ -244,4 +248,4 @@ typeof(10) === "number"   // true
 - 불을 검사하면 `"boolean"`
 :::
 
-**이어지는 개념:** [자료와 자료형](/notes/types#자료와-자료형), [비교 연산자](/notes/types#비교-연산자)
+**이어지는 개념:** [자료와 자료형](/notes/types#자료와-자료형), [비교 연산자](/notes/types#비교-연산자), [undefined](/notes/variable#값이-없음-undefined)
