@@ -6,7 +6,12 @@
 사용자에게 **글자** 입력받기
 :::
 
-- 모양 → `prompt(메시지, 기본 입력값)`
+::: info 모양
+```js
+prompt(메시지, 기본 입력값)
+```
+:::
+
 - 입력한 글자를 **리턴**함 → 변수에 저장해서 사용
 - **리턴** = 함수가 실행된 후 값을 남기는 것
 
@@ -20,7 +25,7 @@ alert(input); // 입력한 글자가 나옴
 - **브라우저 전용** → 노드에서는 안 됨
 :::
 
-**이어지는 개념:** [confirm](/notes/conversion#확인-취소-입력받기-confirm), [Number](/notes/conversion#숫자로-바꾸기-number), [alert](/notes/basics#경고창-띄우기-alert), [입력받아 계산하기](/notes/conversion#입력받아-계산하기)
+**이어지는 개념:** [confirm](/notes/conversion#확인-취소-입력받기-confirm), [Number](/notes/conversion#숫자로-바꾸기-number), [alert](/notes/basics#경고창-띄우기-alert), [입력받아 계산하기](/notes/conversion#입력받아-계산하기), [매개변수와 리턴값](/notes/function#값-넣고-결과-받기-매개변수와-리턴값)
 
 ## 확인/취소 입력받기: confirm
 
@@ -28,7 +33,11 @@ alert(input); // 입력한 글자가 나옴
 **확인 / 취소** 물어보는 창
 :::
 
-- 모양 → `confirm(메시지)`
+::: info 모양
+```js
+confirm(메시지)
+```
+:::
 
 | 누른 버튼 | 리턴 |
 |---|---|
@@ -113,7 +122,12 @@ true - 0  // 1
 다른 자료를 **문자열로** 바꾸기
 :::
 
-- 모양 → `String(자료)`
+::: info 모양
+```js
+String(자료)
+```
+:::
+
 - 보이는 **그대로** 따옴표만 붙는 느낌
 
 ```js
@@ -148,7 +162,12 @@ true + "" // "true"
 다른 자료를 **불로** 바꾸기
 :::
 
-- 모양 → `Boolean(자료)`
+::: info 모양
+```js
+Boolean(자료)
+```
+:::
+
 - **대부분** `true`가 됨
 
 ```js
@@ -165,7 +184,7 @@ Boolean(0)      // false
 **이 5개만** `false`, 나머지는 거의 다 `true`
 :::
 
-| 값 | 뭐야? |
+| 값 | 뜻 |
 |---|---|
 | `0` | 숫자 **0** |
 | `NaN` | 숫자로 바꾸기 **실패** |

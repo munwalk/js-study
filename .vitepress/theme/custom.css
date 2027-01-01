@@ -57,3 +57,15 @@
 .vp-doc h2 ~ :not(h2) { margin-left: 24px !important; }
 .vp-doc h3 { font-size: 16px; line-height: 1.4; margin-top: 20px; margin-bottom: 6px; letter-spacing: 0; }
 @media (max-width: 640px) { .vp-doc h2 ~ :not(h2) { margin-left: 12px !important; } }
+/* 소제목(###) 아래 내용은 한 단계 더 안쪽 */
+.vp-doc h2 ~ .sub { margin-left: 44px !important; }
+@media (max-width: 640px) { .vp-doc h2 ~ .sub { margin-left: 24px !important; } }
+.VPSidebarItem .text { word-break: keep-all; }
+
+/* 모양(문법) 상자: 예제 코드와 구분되게 테두리만. 이름표는 화면에서 숨김 */
+.vp-doc .custom-block.info { position: relative; padding: 11px 16px; margin: 10px 0 12px; border: 1px solid var(--vp-c-text-3); border-radius: 6px; background: var(--vp-c-bg); }
+.vp-doc .custom-block.info .custom-block-title { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.vp-doc .custom-block.info pre.shape { margin: 0; overflow-x: auto; }
+.vp-doc .custom-block.info pre.shape code { padding: 0; background: none; color: var(--vp-c-text-1); font-size: 15px; line-height: 22px; font-weight: 500; }
+.vp-doc .custom-block.info .slot { color: #3f7d20; }
+.dark .vp-doc .custom-block.info .slot { color: #8fce6b; }

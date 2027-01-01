@@ -93,6 +93,44 @@ function hideLinks(md) {
   })
 }
 
+// ::: info 모양 상자: 내가 바꿔 쓸 자리(한글)만 초록색으로 표시
+function shapeBox(md) {
+  md.core.ruler.push('shape-box', (state) => {
+    let inside = false
+    for (const t of state.tokens) {
+      if (t.type === 'container_info_open') inside = true
+      else if (t.type === 'container_info_close') inside = false
+      else if (inside && t.type === 'fence') {
+        const code = safe(t.content.trimEnd()).replace(/[가-힣]+(?: [가-힣]+)*/g, '<span class="slot">$&</span>')
+        t.type = 'html_block'
+        t.content = `<pre class="shape" v-pre><code>${code}</code></pre>\n`
+      }
+    }
+  })
+}
+
+// 소제목(###) 아래 내용을 <div class="sub">로 묶어서 한 단계 더 들여씀
+function indentSub(md) {
+  md.core.ruler.push('indent-sub', (state) => {
+    const div = (html) => Object.assign(new state.Token('html_block', '', 0), { content: html + '\n' })
+    const out = []
+    let open = false
+    for (const t of state.tokens) {
+      if (open && t.level === 0 && t.type === 'heading_open') {
+        out.push(div('</div>'))
+        open = false
+      }
+      out.push(t)
+      if (t.level === 0 && t.type === 'heading_close' && t.tag === 'h3') {
+        out.push(div('<div class="sub">'))
+        open = true
+      }
+    }
+    if (open) out.push(div('</div>'))
+    state.tokens = out
+  })
+}
+
 export default withMermaid({
   lang: 'ko-KR',
   title: 'JS 노트',
@@ -100,7 +138,7 @@ export default withMermaid({
   base: `/${REPO}/`,
   vite: { plugins: [refreshMenu], server: { port: 5180, strictPort: true }, optimizeDeps: { include: ['mermaid', 'dayjs', '@braintree/sanitize-url'] } }, // 도표 라이브러리용, 건드리지 않기
   ignoreDeadLinks: true, // 아직 없는 노트로 건 링크 때문에 배포가 멈추지 않게
-  markdown: { anchor: { slugify }, config: hideLinks },
+  markdown: { anchor: { slugify }, config: (md) => { hideLinks(md); shapeBox(md); indentSub(md) } },
   srcExclude: ['README.md', 'memo.md', 'memo-backup/**', 'memo-images/**', 'tools/**'],
   themeConfig: {
     nav: [
