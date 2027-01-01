@@ -40,7 +40,7 @@ const input = confirm("계속할까?");
 alert(input); // true 또는 false
 ```
 
-**이어지는 개념:** [prompt](/notes/conversion#글자-입력받기-prompt), [불](/notes/types#불)
+**이어지는 개념:** [prompt](/notes/conversion#글자-입력받기-prompt), [불](/notes/types#불), [반복문 끝내기](/notes/loop#반복문-끝내기-break)
 
 <!-- 묶음 -->
 

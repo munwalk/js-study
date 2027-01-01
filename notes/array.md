@@ -65,6 +65,7 @@ scores[1 + 1] // 100
 :::
 
 - 모양 → `배열.length`
+- **반복 횟수**로 자주 씀 → [배열 끝까지 반복하기](/notes/loop#배열-끝까지-반복하기-for와-length)
 
 ```js
 const scores = [90, 75, 100];
@@ -215,7 +216,7 @@ console.log(fruits); // ["사과", "귤"]
 :::
 
 - 모양 → `배열.filter((요소) => 남길 조건)`
-- **반복문**으로도 되지만 보통 `filter`를 씀
+- [while 반복문](/notes/loop#조건이-참인-동안-반복하기-while)으로도 되지만 보통 `filter`를 씀
 
 ```js
 const fruits = ["사과", "귤", "배", "귤"];
